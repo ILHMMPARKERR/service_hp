@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FixPhone Pro — Website Service Handphone</title>
+    <style>
+        :root {
+            --bg: #0b1120;
+            --surface: #111827;
+            --surface-2: #1e293b;
+            --border: rgba(148, 163, 184, 0.18);
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --primary: #38bdf8;
+            --primary-dark: #0284c7;
+            --green: #22c55e;
+            --yellow: #facc15;
+            --orange: #fb923c;
+            --red: #f87171;
+            --purple: #a78bfa;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: radial-gradient(circle at top right, #172554 0%, var(--bg) 45%);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 24px 20px 48px;
+        }
+
+        /* Header */
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--primary), #6366f1);
+            display: grid;
+            place-items: center;
+            font-size: 24px;
+            box-shadow: 0 8px 24px rgba(56, 189, 248, 0.25);
+        }
+
+        .brand h1 {
+            font-size: 1.45rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .brand p {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .server-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(34, 197, 94, 0.12);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            color: #86efac;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .server-badge.offline {
+            background: rgba(248, 113, 113, 0.12);
+            border-color: rgba(248, 113, 113, 0.35);
+            color: #fca5a5;
+        }
+
+        .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 8px var(--green);
+        }
+
+        .server-badge.offline .dot {
+            background: var(--red);
+            box-shadow: 0 0 8px var(--red);
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: rgba(17, 24, 39, 0.85);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-label {
+            font-size: 0.82rem;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .stat-value {
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+
+        .stat-sub {
+            font-size: 0.78rem;
+            color: var(--primary);
+            margin-top: 4px;
+        }
+
+        /* Main Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 22px;
+            align-items: start;
+        }
+
+        @media (max-width: 960px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: rgba(17, 24, 39, 0.9);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.82rem;
+            color: var(--muted);
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface-2);
+            color: var(--text);
+            font-size: 0.92rem;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--primary);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 68px;
+        }
+
+        .presets {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .preset-btn {
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            color: #bae6fd;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .preset-btn:hover {
+            background: rgba(56, 189, 248, 0.25);
+        }
+
+        .total-preview {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px dashed rgba(56, 189, 248, 0.4);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .total-preview span {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .total-preview strong {
+            font-size: 1.15rem;
+            color: var(--primary);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), #4f46e5);
+            color: #fff;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.1s;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.92;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.99);
+        }
+
+        /* Filter & Search Bar */
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .toolbar input {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .toolbar select {
+            width: 170px;
+        }
+
+        /* Table */
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+
+        th {
+            text-align: left;
+            padding: 11px 10px;
+            color: var(--muted);
+            font-weight: 600;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.09);
+            vertical-align: top;
+        }
+
+        tr:hover td {
+            background: rgba(30, 41, 59, 0.45);
+        }
+
+        .id-pill {
+            font-family: Consolas, monospace;
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.84rem;
+        }
+
+        .sub-info {
+            font-size: 0.78rem;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .badge-Antrian {
+            background: rgba(250, 204, 21, 0.14);
+            color: #fde047;
+            border: 1px solid rgba(250, 204, 21, 0.3);
+        }
+
+        .badge-Dikerjakan {
+            background: rgba(56, 189, 248, 0.14);
+            color: #7dd3fc;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
+        .badge-Selesai {
+            background: rgba(34, 197, 94, 0.14);
+            color: #86efac;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+
+        .badge-Diambil {
+            background: rgba(167, 139, 250, 0.14);
+            color: #c4b5fd;
+            border: 1px solid rgba(167, 139, 250, 0.3);
+        }
+
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 130px;
+        }
+
+        .status-select {
+            padding: 5px 8px;
+            font-size: 0.8rem;
+            border-radius: 8px;
+        }
+
+        .action-row {
+            display: flex;
+            gap: 6px;
+        }
+
+        .btn-sm {
+            flex: 1;
+            padding: 5px 8px;
+            border-radius: 7px;
+            border: 1px solid var(--border);
+            background: var(--surface-2);
+            color: var(--text);
+            font-size: 0.76rem;
+            cursor: pointer;
+        }
+
+        .btn-sm:hover {
+            background: #334155;
+        }
+
+        .btn-danger {
+            border-color: rgba(248, 113, 113, 0.35);
+            color: #fca5a5;
+        }
+
+        .btn-danger:hover {
+            background: rgba(248, 113, 113, 0.2);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 36px 16px;
+            color: var(--muted);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #0f172a;
+            border: 1px solid var(--primary);
+            color: var(--text);
+            padding: 12px 18px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+            font-size: 0.88rem;
+            display: none;
+            z-index: 100;
+        }
+
+        .toast.error {
+            border-color: var(--red);
+            color: #fecaca;
+        }
+
+        /* Modal Struk */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.75);
+            display: none;
+            place-items: center;
+            padding: 20px;
+            z-index: 200;
+        }
+
+        .modal-overlay.show {
+            display: grid;
+        }
+
+        .receipt-box {
+            background: #fff;
+            color: #0f172a;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 14px;
+            padding: 22px;
+            font-family: Consolas, monospace;
+            font-size: 0.86rem;
+        }
+
+        .receipt-box h3 {
+            text-align: center;
+            margin-bottom: 4px;
+        }
+
+        .receipt-divider {
+            border-top: 1px dashed #94a3b8;
+            margin: 12px 0;
+        }
+
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 6px;
+        }
+
+        .receipt-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .receipt-actions button {
+            flex: 1;
+            padding: 9px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+
+            .receipt-box,
+            .receipt-box * {
+                visibility: visible;
+            }
+
+            .receipt-box {
+                position: absolute;
+                left: 0;
+                top: 0;
+                box-shadow: none;
+            }
+
+            .receipt-actions {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-icon">📱</div>
+                <div>
+                    <h1>FixPhone Pro — Service Handphone</h1>
+                    <p>Website Manajemen Servis HP — Praktis dan bisa digunakan tanpa server</p>
+                </div>
+            </div>
+            <div id="serverStatus" class="server-badge">
+                <span class="dot"></span>
+                <span>Server Terhubung</span>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total Order Servis</div>
+                <div class="stat-value" id="statTotal">0</div>
+                <div class="stat-sub">Orderan</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Antrian &amp; Dikerjakan</div>
+                <div class="stat-value" id="statProses" style="color: #38bdf8;">0</div>
+                <div class="stat-sub">Proses Pengerjaan</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Selesai / Siap Diambil</div>
+                <div class="stat-value" id="statSelesai" style="color: #22c55e;">0</div>
+                <div class="stat-sub">sudah selesai</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Estimasi Omzet</div>
+                <div class="stat-value" id="statOmzet" style="color: #facc15;">Rp 0</div>
+                <div class="stat-sub">Total biaya setelah diskon</div>
+            </div>
+        </section>
+
+        <main class="main-grid">
+            <!-- Form Tambah Servis -->
+            <section class="card">
+                <div class="card-title">
+                    <span>➕ Input Order Servis Baru</span>
+                </div>
+
+                <div class="presets">
+                    <button type="button" class="preset-btn" onclick="isiPreset('Ganti LCD', 650000)">LCD</button>
+                    <button type="button" class="preset-btn"
+                        onclick="isiPreset('Ganti Baterai', 300000)">Baterai</button>
+                    <button type="button" class="preset-btn" onclick="isiPreset('Port Charger', 175000)">Port
+                        Charger</button>
+                    <button type="button" class="preset-btn"
+                        onclick="isiPreset('Flash / Bootloop', 150000)">Software</button>
+                    <button type="button" class="preset-btn" onclick="isiPreset('Servis Mati Total / IC', 850000)">Mati
+                        Total</button>
+                </div>
+
+                <form id="serviceForm">
+                    <div class="form-group">
+                        <label for="namaPelanggan">Nama Pelanggan *</label>
+                        <input type="text" id="namaPelanggan" placeholder="Contoh: Rina Wijaya" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="noHp">No. HP / WhatsApp</label>
+                            <input type="text" id="noHp" placeholder="0812xxxx">
+                        </div>
+                        <div class="form-group">
+                            <label for="merkTipe">Merk &amp; Tipe HP *</label>
+                            <input type="text" id="merkTipe" list="daftarMerkHp"
+                                placeholder="Pilih atau ketik merk HP..." required>
+                            <datalist id="daftarMerkHp">
+                                <option value="iPhone">
+                                <option value="Tecno">
+                                <option value="Infinix">
+                                <option value="Samsung">
+                                <option value="Vivo">
+                                <option value="Xiaomi">
+                                <option value="Poco">
+                                <option value="Oppo">
+                                <option value="Iqoo">
+                                <option value="Asus">
+                                <option value="Goggle Pixel">
+                                <option value="Realme">
+                                <option value="Huawei P60">
+                            </datalist>
+                        </div>
+                    </div>
+
+                    <div class="presets" style="margin-top: -4px;">
+                        <button type="button" class="preset-btn" onclick="isiMerk('iPhone')">iPhone</button>
+                        <button type="button" class="preset-btn" onclick="isiMerk('Samsung')">Samsung</button>
+                        <button type="button" class="preset-btn" onclick="isiMerk('Xiaomi')">Xiaomi</button>
+                        <button type="button" class="preset-btn" onclick="isiMerk('Oppo')">Oppo</button>
+                        <button type="button" class="preset-btn" onclick="isiMerk('Vivo')">Vivo</button>
+                        <button type="button" class="preset-btn" onclick="isiMerk('Realme')">Realme</button>
+                        <button type="button" class="preset-btn" onclick="isiMerk('Infinix')">Infinix</button>
+                        <button type="button" class="preset-btn" onclick="isiMerk('Poco')">Poco</button>
+                        <button type="button" class="preset-btn" onclick="isiMerk('Asus ROG')">Asus ROG</button>
+                        <button type="button" class="preset-btn" onclick="isiMerk('Huawei')">Huawei</button>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="kerusakan">Keluhan / Kerusakan *</label>
+                        <input type="text" id="kerusakan" placeholder="Contoh: Layar retak &amp; tidak sentuh" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="estimasiBiaya">Estimasi Biaya (Rp)</label>
+                            <input type="number" id="estimasiBiaya" min="0" value="250000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="diskonPersen">Diskon(%)</label>
+                            <input type="number" id="diskonPersen" min="0" max="100" step="0.1" value="0" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="catatan">Catatan Teknisi / Kelengkapan</label>
+                        <textarea id="catatan" placeholder="Contoh: Tanpa SIM card, ada goresan di bezel"></textarea>
+                    </div>
+
+                    <div class="total-preview">
+                        <span>Total Bayar Estimasi:</span>
+                        <strong id="previewTotal">Rp 250.000</strong>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Simpan Order Servis</button>
+                </form>
+            </section>
+
+            <!-- Tabel Daftar Servis -->
+            <section class="card">
+                <div class="card-title">
+                    <span>📋 Daftar Antrian &amp; Riwayat Servis</span>
+                    <button type="button" class="btn-sm" style="flex: none; padding: 6px 12px;"
+                        onclick="loadServices()">🔄 Refresh</button>
+                </div>
+
+                <div class="toolbar">
+                    <input type="text" id="searchInput"
+                        placeholder="Cari ID, nama pelanggan, merk HP, atau kerusakan...">
+                    <select id="filterStatus">
+                        <option value="Semua">Semua Status</option>
+                        <option value="Antrian">Antrian</option>
+                        <option value="Dikerjakan">Dikerjakan</option>
+                        <option value="Selesai">Selesai</option>
+                        <option value="Diambil">Diambil</option>
+                    </select>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Kode &amp; Tanggal</th>
+                                <th>Pelanggan</th>
+                                <th>Perangkat &amp; Keluhan</th>
+                                <th>Biaya</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="serviceTableBody">
+                            <tr>
+                                <td colspan="6" class="empty-state">Memuat data dari server...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal Nota Servis -->
+    <div id="receiptModal" class="modal-overlay" onclick="if(event.target===this) tutupNota()">
+        <div class="receipt-box">
+            <h3>FIXPHONE PRO SERVICE</h3>
+            <div style="text-align: center; font-size: 0.78rem; color: #475569;">Nota Tanda Terima Servis HP</div>
+            <div class="receipt-divider"></div>
+            <div id="receiptContent"></div>
+            <div class="receipt-divider"></div>
+            <div style="text-align: center; font-size: 0.75rem; color: #475569;">
+                Simpan nota ini sebagai bukti pengambilan unit.
+            </div>
+            <div class="receipt-actions">
+                <button style="background: #0284c7; color: #fff;" onclick="window.print()">🖨️ Cetak Nota</button>
+                <button style="background: #e2e8f0; color: #0f172a;" onclick="tutupNota()">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    
+<script>
+const STORAGE_KEY = 'fixphone_pro_services_v1';
+let allServices = [];
+
+function formatRupiah(angka) {
+  return 'Rp ' + Math.round(Number(angka) || 0).toLocaleString('id-ID');
+}
+function escapeHtml(text) {
+  return String(text ?? '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+function showToast(msg, isError = false) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.className = 'toast' + (isError ? ' error' : '');
+  toast.style.display = 'block';
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => toast.style.display = 'none', 3200);
+}
+function saveData() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(allServices));
+}
+function updatePreview() {
+  const biaya = Math.max(0, Number(document.getElementById('estimasiBiaya').value) || 0);
+  const diskon = Number(document.getElementById('diskonPersen').value) || 0;
+  const el = document.getElementById('previewTotal');
+  if (diskon > 100 || diskon < 0) {
+    el.textContent = 'Diskon harus 0–100%!';
+    el.style.color = '#f87171';
+    return;
+  }
+  el.textContent = formatRupiah(biaya - biaya * diskon / 100);
+  el.style.color = '#38bdf8';
+}
+function isiPreset(kerusakan, harga) {
+  document.getElementById('kerusakan').value = kerusakan;
+  document.getElementById('estimasiBiaya').value = harga;
+  updatePreview();
+}
+function isiMerk(merk) {
+  const input = document.getElementById('merkTipe');
+  input.value = merk + ' ';
+  input.focus();
+}
+function setServerOnline(online) {
+  const badge = document.getElementById('serverStatus');
+  badge.className = 'server-badge';
+  badge.innerHTML = '<span class="dot"></span><span>Penyimpanan Lokal Aktif</span>';
+}
+function loadServices() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    allServices = Array.isArray(stored) ? stored : [];
+  } catch (_) {
+    allServices = [];
+  }
+  setServerOnline(true);
+  renderStats();
+  renderTable();
+}
+function renderStats() {
+  const total = allServices.length;
+  const proses = allServices.filter(s => s.status === 'Antrian' || s.status === 'Dikerjakan').length;
+  const selesai = allServices.filter(s => s.status === 'Selesai' || s.status === 'Diambil').length;
+  const omzet = allServices.reduce((acc, s) => acc + (Number(s.totalBayar) || 0), 0);
+  document.getElementById('statTotal').textContent = total;
+  document.getElementById('statProses').textContent = proses;
+  document.getElementById('statSelesai').textContent = selesai;
+  document.getElementById('statOmzet').textContent = formatRupiah(omzet);
+}
+function renderTable() {
+  const query = document.getElementById('searchInput').value.toLowerCase().trim();
+  const filter = document.getElementById('filterStatus').value;
+  const filtered = allServices.filter(s => {
+    const matchStatus = filter === 'Semua' || s.status === filter;
+    const text = `${s.id} ${s.namaPelanggan} ${s.noHp} ${s.merkTipe} ${s.kerusakan}`.toLowerCase();
+    return matchStatus && (!query || text.includes(query));
+  });
+  const tbody = document.getElementById('serviceTableBody');
+  if (!filtered.length) {
+    tbody.innerHTML = '<tr><td colspan="6" class="empty-state">Belum ada data servis yang sesuai.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = filtered.map(s => `
+    <tr>
+      <td><div class="id-pill">${escapeHtml(s.id)}</div><div class="sub-info">${escapeHtml(s.tanggalMasuk)}</div></td>
+      <td><strong>${escapeHtml(s.namaPelanggan)}</strong><div class="sub-info">${escapeHtml(s.noHp)}</div></td>
+      <td><strong>${escapeHtml(s.merkTipe)}</strong><div class="sub-info">${escapeHtml(s.kerusakan)}</div>
+        ${s.catatan && s.catatan !== '-' ? `<div class="sub-info">📝 ${escapeHtml(s.catatan)}</div>` : ''}</td>
+      <td><strong>${formatRupiah(s.totalBayar)}</strong>
+        ${Number(s.diskonPersen) > 0 ? `<div class="sub-info">Asal: ${formatRupiah(s.estimasiBiaya)} (-${s.diskonPersen}%)</div>` : ''}</td>
+      <td><span class="badge badge-${escapeHtml(s.status)}">${escapeHtml(s.status)}</span></td>
+      <td><div class="actions">
+        <select class="status-select" aria-label="Ubah status" onchange="ubahStatus('${escapeHtml(s.id)}', this.value)">
+          ${['Antrian','Dikerjakan','Selesai','Diambil'].map(st => `<option value="${st}" ${s.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+        </select>
+        <div class="action-row">
+          <button type="button" class="btn-sm" onclick="bukaNota('${escapeHtml(s.id)}')">🧾 Nota</button>
+          <button type="button" class="btn-sm btn-danger" onclick="hapusServis('${escapeHtml(s.id)}')">🗑️</button>
+        </div>
+      </div></td>
+    </tr>`).join('');
+}
+document.getElementById('serviceForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const biaya = Number(document.getElementById('estimasiBiaya').value) || 0;
+  const diskon = Number(document.getElementById('diskonPersen').value) || 0;
+  if (diskon < 0 || diskon > 100) {
+    showToast('Diskon harus antara 0 sampai 100%.', true);
+    return;
+  }
+  const service = {
+    id: 'FP-' + Date.now().toString().slice(-8),
+    tanggalMasuk: new Date().toLocaleString('id-ID'),
+    namaPelanggan: document.getElementById('namaPelanggan').value.trim(),
+    noHp: document.getElementById('noHp').value.trim() || '-',
+    merkTipe: document.getElementById('merkTipe').value.trim(),
+    kerusakan: document.getElementById('kerusakan').value.trim(),
+    estimasiBiaya: biaya,
+    diskonPersen: diskon,
+    totalBayar: biaya - biaya * diskon / 100,
+    catatan: document.getElementById('catatan').value.trim() || '-',
+    status: 'Antrian'
+  };
+  allServices.unshift(service);
+  saveData();
+  e.target.reset();
+  document.getElementById('estimasiBiaya').value = 250000;
+  document.getElementById('diskonPersen').value = 0;
+  updatePreview();
+  renderStats();
+  renderTable();
+  showToast('Order servis ' + service.id + ' berhasil disimpan!');
+});
+function ubahStatus(id, status) {
+  const service = allServices.find(s => s.id === id);
+  if (!service) return;
+  service.status = status;
+  saveData(); renderStats(); renderTable();
+  showToast(`Status ${id} diubah ke ${status}`);
+}
+function hapusServis(id) {
+  if (!confirm(`Hapus data servis ${id}?`)) return;
+  allServices = allServices.filter(s => s.id !== id);
+  saveData(); renderStats(); renderTable();
+  showToast(`Data ${id} berhasil dihapus`);
+}
+function bukaNota(id) {
+  const s = allServices.find(item => item.id === id);
+  if (!s) return;
+  document.getElementById('receiptContent').innerHTML = `
+    <div class="receipt-row"><span>No. Servis</span><strong>${escapeHtml(s.id)}</strong></div>
+    <div class="receipt-row"><span>Tanggal</span><span>${escapeHtml(s.tanggalMasuk)}</span></div>
+    <div class="receipt-row"><span>Pelanggan</span><span>${escapeHtml(s.namaPelanggan)}</span></div>
+    <div class="receipt-row"><span>No. HP</span><span>${escapeHtml(s.noHp)}</span></div>
+    <div class="receipt-divider"></div>
+    <div class="receipt-row"><span>Perangkat</span><strong>${escapeHtml(s.merkTipe)}</strong></div>
+    <div class="receipt-row"><span>Kerusakan</span><span>${escapeHtml(s.kerusakan)}</span></div>
+    <div class="receipt-row"><span>Status</span><strong>${escapeHtml(s.status)}</strong></div>
+    <div class="receipt-row"><span>Catatan</span><span>${escapeHtml(s.catatan)}</span></div>
+    <div class="receipt-divider"></div>
+    <div class="receipt-row"><span>Biaya Awal</span><span>${formatRupiah(s.estimasiBiaya)}</span></div>
+    <div class="receipt-row"><span>Diskon</span><span>${s.diskonPersen}%</span></div>
+    <div class="receipt-row" style="font-size:1rem;"><strong>Total Bayar</strong><strong>${formatRupiah(s.totalBayar)}</strong></div>`;
+  document.getElementById('receiptModal').classList.add('show');
+}
+function tutupNota() {
+  document.getElementById('receiptModal').classList.remove('show');
+}
+document.getElementById('estimasiBiaya').addEventListener('input', updatePreview);
+document.getElementById('diskonPersen').addEventListener('input', updatePreview);
+document.getElementById('searchInput').addEventListener('input', renderTable);
+document.getElementById('filterStatus').addEventListener('change', renderTable);
+updatePreview();
+loadServices();
+</script>
+
+</body>
+
+</html>
